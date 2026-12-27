@@ -1,3 +1,5 @@
+require "asset_digest"
+
 class AssetDigestTest < Picotest::Test
   def setup
     io = IO.popen("mktemp -d")
@@ -43,6 +45,7 @@ class AssetDigestTest < Picotest::Test
     paths = publish.paths
     style = paths["/style.css"]
     id = style[3, style.length - 3 - "/style.css".length]
+    assert_equal(16, id.length)
     assert_equal("/v/#{id}/app.js", paths["/app.js"])
     assert_equal("body { margin: 0; }", read("v/#{id}/style.css"))
   end
@@ -93,6 +96,7 @@ class AssetDigestTest < Picotest::Test
     assert_equal("/v/a/style.css", AssetDigest.resolve(paths, "/style.css"))
     assert_equal("/v/b/dist/boot.js", AssetDigest.resolve(paths, "/dist/boot.js"))
     assert_equal("/other.js", AssetDigest.resolve(paths, "/other.js"))
+    assert_equal("/style.css.map", AssetDigest.resolve(paths, "/style.css.map"))
     assert_equal("/style.css", AssetDigest.resolve(nil, "/style.css"))
   end
 end

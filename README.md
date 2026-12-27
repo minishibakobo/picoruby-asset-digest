@@ -62,16 +62,14 @@ AssetDigest.resolve(nil, "/style.css")             # => "/style.css"
 
 ## Test
 
-Requires Ruby with Bundler, git, a C compiler and the OpenSSL libraries.
+The repository is a project of [`pico`](https://github.com/minishibakobo/picoruby-selfhost). The versions are in
+`pico.yml` and `pico.lock`.
 
 ```console
-bundle install
-bundle exec rake test
+picorake test   # or rake test
 ```
 
-The Rakefile fetches PicoRuby at the commit in `PICORUBY_COMMIT` into `vendor/picoruby`, builds a host
-VM with this gem and runs `test/` on it. `PICORUBY_SOURCE=<checkout>` copies a complete PicoRuby
-checkout at that commit instead of cloning.
+`test/` runs on the installed PicoRuby.
 
 ## License
 
